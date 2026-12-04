@@ -37,12 +37,25 @@ small gameplay scenario, and shows the formula with the current values filled in
 | Transforms | 2D rotation matrices | 2D | A ship spins under T·R·S; reorder to see it orbit or shear |
 | Transforms | Local vs world space | 2D | A tank drives while its turret tracks a target in local space |
 | Transforms | Quaternions & slerp | 3D | Euler lerp vs slerp side by side, with nose trails and gimbal lock |
+| Transforms | Camera & projection | 3D | A virtual camera orbits; an inset shows its picture projected by hand, step by step |
 | Interpolation | Lerp & easing | 2D | Eight easing curves graphed and played from A to B |
 | Interpolation | Bezier & Catmull-Rom | 2D | An object follows the curve, with De Casteljau and arc-length speed |
+| Interpolation | Springs & damping | 2D | Lerp, damped spring and SmoothDamp chase a jumping target, with a distance chart |
 | Motion & physics | Circular motion (trig) | 2D | A point orbits (with a moon) while its sine wave scrolls |
 | Motion & physics | Euler vs Verlet | 2D | Three integrators orbit a star; explicit Euler spirals away |
+| Motion & physics | Ballistics & intercept | 2D | A turret solves the launch angle, leads a moving target and fires |
+| Motion & physics | Collision impulses | 2D | A cue ball breaks a rack; momentum and energy tracked per frame |
+| AI & animation | Steering & flocking | 2D | Seek, arrive, flee, wander and boids flocking around a target |
+| AI & animation | Inverse kinematics | 2D | Two-bone (law of cosines) and FABRIK arms reach for a wandering target |
 | Collision | AABB & SAT collision | 2D | Box B wanders through A, pushed out by the minimum translation vector |
 | Collision | Ray intersections | 3D | A laser sweeps a sphere, plane and triangle; nearest hit wins |
+| Collision | Barycentric coordinates | 2D | P wanders through a triangle shaded by interpolated vertex colours |
+| Collision | Grid raycast (DDA) | 2D | A fan of DDA rays sweeps a tile map, drawn as a first-person view |
+| Collision | Frustum culling | 3D | A camera pans over 81 objects; the six plane tests cull the rest |
+| Rendering | Normal mapping | 2D | A normal-mapped tile spins under a point light; toggle TBN to see the bug |
+| Rendering | SDFs & raymarching | 2D | SDF shapes merge while a ray sphere-traces to the surface |
+| Procedural | Hex grids | 2D | Cube coordinates, rounding, distance, lines and rings; a walker follows the line |
+| Procedural | Random sampling | 2D | r·rand vs r·√rand vs Poisson disc, with ring density |
 | Procedural | Noise terrain | 3D | Perlin fBm terrain scrolls past; per-octave breakdown at a probe |
 
 Every demo has the same layout: a description with the formula, where games use it and common
@@ -82,7 +95,7 @@ python -m http.server 8000 --directory public   # then open http://localhost:800
 node --test tests/*.test.mjs                     # math library tests
 ```
 
-- `public/js/lib/vec.js`, `quat.js`, `noise.js` — the math the demos use (vectors, quaternions, Perlin noise), written out by hand to be read.
+- `public/js/lib/vec.js`, `quat.js`, `noise.js`, `camera.js` — the math the demos use (vectors, quaternions, Perlin noise, camera projection), written out by hand to be read.
 - `public/js/lib/view2d.js`, `view3d.js` — drawing helpers (Canvas 2D, Three.js).
 - `public/js/demo-shell.js` — parameter form, Run/Reset, frame loop, readout.
 - `public/js/demos/*.js` — one file per demo, registered in `demos/index.js`.

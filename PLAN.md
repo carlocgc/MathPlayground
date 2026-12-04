@@ -1,7 +1,7 @@
 # MathPlayground — plan
 
 ## Context
-Learning tool for game-dev math: interactive 2D/3D demos, each with a concept description, editable parameters, live update, and a Run button that plays a gameplay scenario. Browser-based, self-hosted on a home server via Docker. Folder `G:\Projects\MathPlayground` is empty (not a git repo).
+Learning tool for game-dev math: interactive 2D/3D demos, each with a concept description, editable parameters, live update, and a Run button that plays a gameplay scenario. Browser-based, self-hosted on a home server via Docker.
 
 Decisions taken: Three.js vendored (no CDN, no build step); scenes update live as you edit/drag, Run plays the animated scenario.
 

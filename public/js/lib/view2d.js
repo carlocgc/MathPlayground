@@ -1,10 +1,13 @@
 // Canvas 2D drawing in world units, y-up (like most game math), origin at centre.
 // All draw calls take world coordinates; sizes in px are noted as such.
+import { frameSize } from './frame.js';
+
 export const C = { x: '#ff6b6b', y: '#5fd38a', a: '#5fb3ff', b: '#ffc857', c: '#c792ea', muted: '#56607a', text: '#dfe3ec', good: '#5fd38a', bad: '#ff6b6b' };
 
 export class View2D {
   constructor(host, span = 20) {
     this.span = span; // world units visible across the shorter side
+    this.host = host;
     this.canvas = document.createElement('canvas');
     host.append(this.canvas);
     this.ctx = this.canvas.getContext('2d');
@@ -16,9 +19,12 @@ export class View2D {
   }
 
   resize() {
-    const r = this.canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
-    this.w = r.width; this.h = r.height;
-    this.canvas.width = Math.max(1, r.width * dpr); this.canvas.height = Math.max(1, r.height * dpr);
+    const prev = this.size, dpr = devicePixelRatio || 1;
+    this.size = frameSize(this.host, prev);
+    if (prev && prev.w === this.size.w && prev.h === this.size.h) return; // stage shrank: clip, don't rescale
+    this.w = this.size.w; this.h = this.size.h;
+    this.canvas.style.height = `${this.h}px`;
+    this.canvas.width = Math.max(1, this.w * dpr); this.canvas.height = Math.max(1, this.h * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.scale = Math.min(this.w, this.h) / this.span;
   }

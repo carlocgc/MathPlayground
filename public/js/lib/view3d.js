@@ -2,6 +2,7 @@
 // Three is only used for drawing; the demos do their math with lib/vec.js.
 import * as THREE from 'three';
 import { OrbitControls } from '../../vendor/OrbitControls.js';
+import { frameSize } from './frame.js';
 
 export { THREE };
 export const V = (v) => new THREE.Vector3(v.x, v.y, v.z);
@@ -30,8 +31,12 @@ export class View3D {
   }
 
   resize() {
-    const w = this.host.clientWidth, h = this.host.clientHeight;
+    const prev = this.size;
+    this.size = frameSize(this.host, prev);
+    if (prev && prev.w === this.size.w && prev.h === this.size.h) return; // stage shrank: clip, don't rescale
+    const { w, h } = this.size;
     this.renderer.setSize(w, h, false);
+    this.renderer.domElement.style.height = `${h}px`; // may be taller than the stage, which clips it
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
   }
@@ -84,7 +89,7 @@ export class View3D {
   render() {
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
-    const w = this.host.clientWidth, h = this.host.clientHeight, v = new THREE.Vector3();
+    const { w, h } = this.size, v = new THREE.Vector3();
     for (const lb of this.labels) {
       v.copy(lb.pos).project(this.camera);
       const visible = v.z < 1 && lb.el.textContent;

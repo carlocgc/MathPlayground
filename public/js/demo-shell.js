@@ -30,12 +30,6 @@ export function mountDemo(demo, View, el) {
   el.run.onclick = () => setRunning(!running);
   el.reset.onclick = () => { setRunning(false); sim.reset(p); };
 
-  // The readout only grows while a demo is open: if it shrank, the stage would grow back, move the scene
-  // under the cursor and change the readout again — a resize loop (e.g. hovering the lighting sphere).
-  let tallest = 0;
-  el.readout.style.minHeight = '';
-  const keepHeight = () => { const h = el.readout.offsetHeight; if (h > tallest) { tallest = h; el.readout.style.minHeight = `${h}px`; } };
-
   let last = performance.now(), lastReadout = '', raf;
   const frame = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); // clamp so a background tab doesn't teleport the sim
@@ -44,7 +38,11 @@ export function mountDemo(demo, View, el) {
     sim.draw(p);
     view.render?.();
     const r = sim.readout(p);
-    if (r !== lastReadout) { el.readout.innerHTML = r; lastReadout = r; keepHeight(); }
+    if (r !== lastReadout) {
+      el.readout.innerHTML = r;
+      if (!lastReadout) { view.size = null; view.resize(); } // fit the canvas to the stage as it is with this demo's first readout
+      lastReadout = r;
+    }
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);

@@ -41,6 +41,8 @@ small gameplay scenario, and shows the formula with the current values filled in
 | Transforms | Local vs world space | 2D | A tank drives while its turret tracks a target in local space |
 | Transforms | Quaternions & slerp | 3D | Euler lerp vs slerp side by side, with nose trails and gimbal lock |
 | Transforms | Camera & projection | 3D | A virtual camera orbits; an inset shows its picture projected by hand, step by step |
+| Transforms | Matrices & inverse | 2D | A sprite spins under a 3×3 matrix; the inverse maps the pick point into local space to test hits |
+| Transforms | Look-at & swing-twist | 3D | A head tracks an orbiting target, its rotation split into swing and twist and clamped to joint limits |
 | Interpolation | Lerp & easing | 2D | Eight easing curves graphed and played from A to B |
 | Interpolation | Bezier & Catmull-Rom | 2D | An object follows the curve, with De Casteljau and arc-length speed |
 | Interpolation | Springs & damping | 2D | Lerp, damped spring and SmoothDamp chase a jumping target, with a distance chart |
@@ -48,8 +50,13 @@ small gameplay scenario, and shows the formula with the current values filled in
 | Motion & physics | Euler vs Verlet | 2D | Three integrators orbit a star; explicit Euler spirals away |
 | Motion & physics | Ballistics & intercept | 2D | A turret solves the launch angle, leads a moving target and fires |
 | Motion & physics | Collision impulses | 2D | A cue ball breaks a rack; momentum and energy tracked per frame |
+| Motion & physics | Spin & friction | 2D | A tumbling box lands on a ramp: impulses at the corners with Coulomb friction |
+| Motion & physics | Verlet ropes & cloth | 2D | Rope, tearable cloth and a soft box built from particles and stick constraints |
 | AI & animation | Steering & flocking | 2D | Seek, arrive, flee, wander and boids flocking around a target |
 | AI & animation | Inverse kinematics | 2D | Two-bone (law of cosines) and FABRIK arms reach for a wandering target |
+| AI & animation | A* pathfinding | 2D | The search replays node by node; compare heuristics, weights and Dijkstra |
+| Game feel | Jump arcs & coyote time | 2D | Gravity from jump height and time to apex; a late press saved by coyote time |
+| Game feel | Screen shake & trauma | 2D | Explosions add trauma; shake = trauma², sampled from noise, charted live |
 | Collision | AABB & SAT collision | 2D | Box B wanders through A, pushed out by the minimum translation vector |
 | Collision | Ray intersections | 3D | A laser sweeps a sphere, plane and triangle; nearest hit wins |
 | Collision | Barycentric coordinates | 2D | P wanders through a triangle shaded by interpolated vertex colours |

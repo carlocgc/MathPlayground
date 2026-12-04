@@ -1,0 +1,32 @@
+# Every pull request into development or main runs the tests and builds the image
+# without pushing it, so a broken Dockerfile shows up before anything is tagged.
+name: PR build
+
+on:
+  pull_request:
+    branches:
+      - development
+      - main
+
+concurrency:
+  group: pr-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run tests
+        run: node --test tests/*.test.mjs
+
+      - name: Build Docker image
+        run: docker build --file ./Dockerfile --tag mathplayground:ci .

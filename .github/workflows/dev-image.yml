@@ -1,0 +1,56 @@
+# Every merge into development tests, then publishes the result as the `dev` tag
+# on Docker Hub. `dev` is overwritten on every merge: a moving edge for testing,
+# not something to pin.
+name: Development image
+
+on:
+  push:
+    branches:
+      - development
+
+# Two merges close together would race to overwrite one tag. Not cancelled in
+# progress: a run that has already pushed should finish.
+concurrency:
+  group: dev-image
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: carlocgc/mathplayground
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Before the login, so a red suite never reaches the registry.
+      - name: Run tests
+        run: node --test tests/*.test.mjs
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # The image only copies static files (no RUN steps), so arm64 needs no emulation.
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          sbom: false
+          tags: docker.io/${{ env.IMAGE_NAME }}:dev

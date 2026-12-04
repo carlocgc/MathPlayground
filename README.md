@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" width="88" alt="">
+
 # MathPlayground
 
 **Game-development math you can see, drag and run.**
@@ -24,12 +26,24 @@ small gameplay scenario, and shows the formula with the current values filled in
 
 | Concept | Demo | | What Run plays |
 |---|---|---|---|
+| Vectors | Length & normalize | 2D | Raw, normalised and clamped input race: why diagonals were 41% faster |
 | Dot product | Vision cone | 2D | A guard sweeps its view while the player sneaks past |
 | Dot product | Projection on a rail | 2D | A dolly camera follows a wandering target along a track |
+| Dot product | Reflection / bounce | 2D | A ball bounces off walls; restitution 0 turns it into wall sliding |
 | Dot product | Diffuse lighting | 3D | A light orbits a low-poly sphere; hover a face for its N·L |
 | Cross product | Turn left or right | 2D | A homing missile steers onto a moving target |
 | Cross product | Triangle normal & culling | 3D | A spinning triangle shows winding order and back-face culling |
 | Cross product | Look-at basis | 3D | A ship orbits a target, building its right/up/forward axes |
+| Transforms | 2D rotation matrices | 2D | A ship spins under T·R·S; reorder to see it orbit or shear |
+| Transforms | Local vs world space | 2D | A tank drives while its turret tracks a target in local space |
+| Transforms | Quaternions & slerp | 3D | Euler lerp vs slerp side by side, with nose trails and gimbal lock |
+| Interpolation | Lerp & easing | 2D | Eight easing curves graphed and played from A to B |
+| Interpolation | Bezier & Catmull-Rom | 2D | An object follows the curve, with De Casteljau and arc-length speed |
+| Motion & physics | Circular motion (trig) | 2D | A point orbits (with a moon) while its sine wave scrolls |
+| Motion & physics | Euler vs Verlet | 2D | Three integrators orbit a star; explicit Euler spirals away |
+| Collision | AABB & SAT collision | 2D | Box B wanders through A, pushed out by the minimum translation vector |
+| Collision | Ray intersections | 3D | A laser sweeps a sphere, plane and triangle; nearest hit wins |
+| Procedural | Noise terrain | 3D | Perlin fBm terrain scrolls past; per-octave breakdown at a probe |
 
 Every demo has the same layout: a description with the formula, where games use it and common
 pitfalls; parameters that update the scene as you type; draggable points in 2D and an orbit
@@ -65,10 +79,10 @@ No build step: plain ES modules in `public/`.
 
 ```bash
 python -m http.server 8000 --directory public   # then open http://localhost:8000
-node --test tests/*.test.mjs                     # vector math tests
+node --test tests/*.test.mjs                     # math library tests
 ```
 
-- `public/js/lib/vec.js` — the vector math every demo uses, written out by hand to be read.
+- `public/js/lib/vec.js`, `quat.js`, `noise.js` — the math the demos use (vectors, quaternions, Perlin noise), written out by hand to be read.
 - `public/js/lib/view2d.js`, `view3d.js` — drawing helpers (Canvas 2D, Three.js).
 - `public/js/demo-shell.js` — parameter form, Run/Reset, frame loop, readout.
 - `public/js/demos/*.js` — one file per demo, registered in `demos/index.js`.
@@ -81,7 +95,7 @@ Create `public/js/demos/<id>.js` and list it in `demos/index.js`:
 ```js
 export default {
   dim: '2d' | '3d', description: '<p>HTML</p>', hint: 'optional',
-  params: [{ key, label, type: 'number'|'vec2'|'vec3'|'bool', value, min, max, step }],
+  params: [{ key, label, type: 'number'|'vec2'|'vec3'|'bool'|'select', value, min, max, step, options }],
   create(view, api) {           // api.setParam(key, value) writes back to the form (drag handles)
     return { reset(p), step(p, dt) /* return false to stop */, draw(p), readout(p) /* HTML */ };
   },

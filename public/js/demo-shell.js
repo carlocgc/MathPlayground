@@ -64,6 +64,12 @@ export function mountDemo(demo, View, el) {
         const i = Object.assign(document.createElement('input'), { type: 'checkbox', checked: p[d.key] });
         i.onchange = () => { p[d.key] = i.checked; onEdit(); };
         box.append(i); inputs[d.key].push(i);
+      } else if (d.type === 'select') {
+        const i = document.createElement('select');
+        i.innerHTML = d.options.map((o) => `<option>${o}</option>`).join('');
+        i.value = p[d.key];
+        i.onchange = () => { p[d.key] = i.value; onEdit(); };
+        box.append(i); inputs[d.key].push(i);
       } else if (d.type === 'number') {
         const r = Object.assign(document.createElement('input'), { type: 'range', min: d.min, max: d.max, step: d.step ?? 'any', value: p[d.key] });
         const n = Object.assign(document.createElement('input'), { type: 'number', min: d.min, max: d.max, step: d.step ?? 'any', value: p[d.key] });

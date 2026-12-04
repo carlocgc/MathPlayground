@@ -8,15 +8,16 @@ What the app is and how to add a demo: [README.md](README.md). Roadmap and statu
 - `development` is the integration branch. Work happens on `feature/<slug>` branches → PR into `development`.
 - Delete feature branches once merged.
 
-## Publishing (Docker Hub: `carlocgc/mathplayground`)
+## Publishing (Docker Hub: `carlocgc/mathplayground`, GitHub Pages)
 
-Three workflows in `.github/workflows/`, and the trigger is the whole rule:
+Four workflows in `.github/workflows/`, and the trigger is the whole rule:
 
-| Event | Workflow | Docker Hub tags |
+| Event | Workflow | Publishes |
 |---|---|---|
 | PR into `development` or `main` | `pr-build.yml` | none — tests + image build only |
 | Push/merge to `development` | `dev-image.yml` | `:dev` (overwritten every merge) |
 | Push of tag `vX.Y.Z` | `release-docker.yml` | `:vX.Y.Z` and `:latest`, plus a GitHub release |
+| Push of tag `vX.Y.Z` | `pages.yml` | `public/` to https://carlocgc.github.io/MathPlayground/ |
 
 Rules:
 
@@ -25,10 +26,11 @@ Rules:
   git checkout main && git pull
   git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z
   ```
-- The release workflow refuses tags that are not `vX.Y.Z` or that point at a commit not on `origin/main`. Don't work around it.
+- The release and Pages workflows refuse tags that are not `vX.Y.Z` or that point at a commit not on `origin/main`. Don't work around it.
 - Semver: patch for fixes, minor for new demos or features, major for breaking the URL/route scheme or the Docker port.
 - Never move or delete a pushed version tag; cut a new patch instead. `:latest` must always equal the newest version tag.
 - Tagging and pushing tags is outward-facing: only when the user asks for a release.
+- Pages deploys need the `github-pages` environment to allow tags `v*` (Settings → Environments). Its default rule only allows the default branch, and tag deploys then fail.
 - Secrets `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` live in the GitHub repo settings. Never put credentials in files or commands.
 
 ## Verify by running it

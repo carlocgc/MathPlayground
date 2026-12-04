@@ -9,7 +9,10 @@
 Interactive 2D and 3D demos: each one explains a concept, lets you edit its numbers live, plays a
 small gameplay scenario, and shows the formula with the current values filled in.
 
+**[Try it live →](https://carlocgc.github.io/MathPlayground/)**
+
 [![PR build](https://github.com/carlocgc/MathPlayground/actions/workflows/pr-build.yml/badge.svg)](https://github.com/carlocgc/MathPlayground/actions/workflows/pr-build.yml)
+[![Live site](https://github.com/carlocgc/MathPlayground/actions/workflows/pages.yml/badge.svg)](https://carlocgc.github.io/MathPlayground/)
 [![Development image](https://github.com/carlocgc/MathPlayground/actions/workflows/dev-image.yml/badge.svg)](https://github.com/carlocgc/MathPlayground/actions/workflows/dev-image.yml)
 
 [![Release](https://img.shields.io/docker/v/carlocgc/mathplayground?sort=semver&label=release)](https://hub.docker.com/r/carlocgc/mathplayground)
@@ -68,6 +71,8 @@ readout of the maths for the current frame.
 </div>
 
 ## Running it
+
+The latest release is live at **https://carlocgc.github.io/MathPlayground/**. To host it yourself:
 
 ```bash
 docker compose up -d

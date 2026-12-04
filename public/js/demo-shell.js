@@ -53,7 +53,12 @@ export function mountDemo(demo, View, el) {
   function onEdit() { if (!running) sim.reset(p); }
 
   function buildForm() {
-    el.params.innerHTML = '<h4>Parameters</h4>';
+    el.params.innerHTML = '<h4>Parameters <button type="button" id="defaults">Defaults</button></h4>';
+    el.params.querySelector('#defaults').onclick = () => {
+      for (const d of demo.params) { p[d.key] = typeof d.value === 'object' ? { ...d.value } : d.value; syncInputs(d.key); }
+      setRunning(false);
+      sim.reset(p);
+    };
     for (const d of demo.params) {
       const row = document.createElement('label');
       row.className = 'param';

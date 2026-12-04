@@ -43,7 +43,9 @@ header h2 { margin: 0; font-size: 20px; }
 #description pre { padding: 8px; overflow-x: auto; font-size: 12px; }
 
 #params { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
-#params h4 { margin: 4px 0 8px; font-size: 13px; color: var(--accent); }
+#params h4 { margin: 4px 0 8px; font-size: 13px; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+#defaults { background: var(--line); color: var(--text); border: 0; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+#defaults:hover { background: #3a4155; }
 .param { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; }
 .param .inputs { display: flex; gap: 4px; align-items: center; }
 .param input[type=number] { width: 64px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px; }

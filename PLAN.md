@@ -88,3 +88,9 @@ Skipped on purpose: TypeScript/build tooling, saving param presets, URL-shareabl
 - New libs: `quat.js` (axis-angle, mul, Euler→quat, rotate, slerp) and `noise.js` (seeded Perlin + fBm), covered by `tests/quat-noise.test.mjs`.
 - Shell gained a `select` param type; `View3D` exposes `grid` so a demo can hide it.
 - Verified in browser: every demo loads, Run changes state, no console errors; select inputs and drag write-back checked on lerp, splines and SAT.
+
+## Status (more demos)
+- 13 more demos on `feature/more-demos` (31 total): camera & projection, frustum culling, steering, springs, ballistics, IK, hex grids, grid raycast (DDA), random sampling, collision impulses, barycentric, SDF raymarching, normal mapping.
+- New lib `camera.js` (look-at camera, projection to clip/NDC, frustum corners and planes), covered by `tests/camera.test.mjs`. `View2D.field(fn, step)` draws per-pixel colour fields (barycentric, SDF, normal mapping).
+- `#stage canvas` CSS stretches every canvas in the stage: overlay canvases (camera-projection inset) need an explicit width/height style.
+- Verified: each demo instantiated, stepped 120 frames and drawn in the page (readouts change, no NaN, no errors); desktop screenshots via headless Edge. Ballistics default speed raised to 15 so the default shot is in range.

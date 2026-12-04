@@ -54,22 +54,24 @@ export default {
     view.handle(() => s.B.c, (v) => api.setParam('Bc', v), C.b);
 
     return {
-      reset(p) { s.A = { c: { ...p.Ac }, h: p.Ah, a: rad(p.Aa) }; s.B = { c: { ...p.Bc }, h: p.Bh, a: rad(p.Ba) }; s.t = 0; s.home = { ...p.Bc }; },
+      reset(p) { s.A = { c: { ...p.Ac }, h: p.Ah, a: rad(p.Aa) }; s.B = { c: { ...p.Bc }, h: p.Bh, a: rad(p.Ba) }; s.t = 0; s.home = { ...p.Bc }; s.contact = null; },
       step(p, dt) {
         s.t += dt;
         const goal = add(s.home, v2(Math.sin(s.t * 0.7) * -5, Math.sin(s.t * 1.1) * 1.5)); // B wanders through A
         s.B.c = add(s.B.c, scale(sub(goal, s.B.c), Math.min(1, dt * 4)));
         s.B.a += rad(25) * dt;
-        const r = sat(s.A, s.B);
-        if (p.resolve && r.mtv) s.B.c = add(s.B.c, r.mtv.push);
+        // Show the contact found before the push-out: afterwards the boxes just touch, overlap is ~0
+        // and the state would flip between colliding and separated every frame.
+        s.contact = sat(s.A, s.B);
+        if (p.resolve && s.contact.mtv) s.B.c = add(s.B.c, s.contact.mtv.push);
       },
       draw(p) {
         s.A.h = p.Ah; s.B.h = p.Bh;
-        const r = sat(s.A, s.B);
+        const g = sat(s.A, s.B), r = s.contact || g; // g: where the boxes are now, r: what this step's test found
         view.clear();
-        for (const [pts, col] of [[r.pa, C.a], [r.pb, C.b]]) { const [lo, hi] = aabb(pts); view.poly([lo, v2(hi.x, lo.y), hi, v2(lo.x, hi.y)], { stroke: col, width: 1 }); }
-        view.poly(r.pa, { fill: r.hit ? 'rgba(255,107,107,.25)' : 'rgba(95,179,255,.25)', stroke: C.a });
-        view.poly(r.pb, { fill: r.hit ? 'rgba(255,107,107,.25)' : 'rgba(255,200,87,.25)', stroke: C.b });
+        for (const [pts, col] of [[g.pa, C.a], [g.pb, C.b]]) { const [lo, hi] = aabb(pts); view.poly([lo, v2(hi.x, lo.y), hi, v2(lo.x, hi.y)], { stroke: col, width: 1 }); }
+        view.poly(g.pa, { fill: r.hit ? 'rgba(255,107,107,.25)' : 'rgba(95,179,255,.25)', stroke: C.a });
+        view.poly(g.pb, { fill: r.hit ? 'rgba(255,107,107,.25)' : 'rgba(255,200,87,.25)', stroke: C.b });
         r.rows.forEach((row, i) => { // shadows on each axis, drawn on a line pushed out to the side
           const off = scale(v2(-row.ax.y, row.ax.x), i % 2 ? 8 : -8.5), at = (t) => add(off, scale(row.ax, t));
           view.line(at(-14), at(14), '#262b38', 1);
@@ -80,10 +82,10 @@ export default {
         if (r.mtv) view.arrow(s.B.c, add(s.B.c, r.mtv.push), C.bad, 'MTV', 3);
         view.point(s.A.c, C.a, 'A', 4); view.point(s.B.c, C.b, 'B', 4);
       },
-      readout() {
-        const r = sat(s.A, s.B);
+      readout(p) {
+        const r = s.contact || sat(s.A, s.B);
         return r.rows.map((row) => `${row.name} axis ${fv(row.ax)}:  A [${f(row.ia[0])}, ${f(row.ia[1])}]  B [${f(row.ib[0])}, ${f(row.ib[1])}]  overlap ${row.overlap > 0 ? f(row.overlap) : `<span class="good">gap ${f(-row.overlap)} → separated</span>`}`).join('\n')
-          + `\n${r.hit ? `<span class="bad">colliding</span> — smallest overlap on ${r.mtv.name}: MTV = ${fv(r.mtv.push)}` : '<span class="good">no collision (a separating axis exists)</span>'}`;
+          + `\n${r.hit ? `<span class="bad">colliding</span> — smallest overlap on ${r.mtv.name}: MTV = ${fv(r.mtv.push)}${s.contact && p.resolve ? ' → B pushed out' : ''}` : '<span class="good">no collision (a separating axis exists)</span>'}`;
       },
     };
   },

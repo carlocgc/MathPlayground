@@ -98,6 +98,23 @@ export class View2D {
     ctx.font = font; ctx.fillStyle = color; ctx.fillText(str, S.x + dx, S.y + dy);
   }
 
+  // Per-pixel image: fn(worldPos) returns [r, g, b] (0..255) or null for transparent.
+  // Evaluated once per `step`×`step` screen block and scaled up, so it stays cheap enough per frame.
+  field(fn, step = 4) {
+    const cols = Math.ceil(this.w / step), rows = Math.ceil(this.h / step);
+    this.off ??= document.createElement('canvas');
+    if (this.off.width !== cols || this.off.height !== rows) { this.off.width = cols; this.off.height = rows; this.img = null; }
+    const oc = this.off.getContext('2d');
+    this.img ??= oc.createImageData(cols, rows);
+    const d = this.img.data;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const c = fn(this.world((i + 0.5) * step, (j + 0.5) * step)), k = (j * cols + i) * 4;
+      if (c) { d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255; } else d[k + 3] = 0;
+    }
+    oc.putImageData(this.img, 0, 0);
+    this.ctx.drawImage(this.off, 0, 0, cols * step, rows * step);
+  }
+
   // Draggable point. get() returns world pos, set(pos) receives the new one.
   handle(get, set, color = C.text) { this.handles.push({ get, set, color }); }
 

@@ -1,15 +1,34 @@
-// Demo registry. Add a demo: create js/demos/<id>.js and list it here.
+// Demo registry. Add a demo: create js/demos/<id>.js and list it here (same-category entries stay together).
 export const demos = [
+  { id: 'vec-length', category: 'Vectors', title: 'Length & normalize', dim: '2d' },
   { id: 'dot-fov', category: 'Dot product', title: 'Vision cone', dim: '2d' },
   { id: 'dot-projection', category: 'Dot product', title: 'Projection on a rail', dim: '2d' },
+  { id: 'reflect', category: 'Dot product', title: 'Reflection / bounce', dim: '2d' },
   { id: 'dot-lighting', category: 'Dot product', title: 'Diffuse lighting', dim: '3d' },
   { id: 'cross-turn', category: 'Cross product', title: 'Turn left or right', dim: '2d' },
   { id: 'cross-normal', category: 'Cross product', title: 'Triangle normal & culling', dim: '3d' },
   { id: 'cross-basis', category: 'Cross product', title: 'Look-at basis', dim: '3d' },
-];
-
-export const comingSoon = [
-  'Length & normalize', 'Lerp & easing', 'Reflection / bounce', '2D rotation matrices',
-  'Local vs world space', 'Quaternions & slerp', 'Ray intersections', 'AABB & SAT collision',
-  'Circular motion (trig)', 'Bezier & Catmull-Rom', 'Euler vs Verlet', 'Noise terrain',
+  { id: 'rotation-matrix', category: 'Transforms', title: '2D rotation matrices', dim: '2d' },
+  { id: 'local-world', category: 'Transforms', title: 'Local vs world space', dim: '2d' },
+  { id: 'quaternion-slerp', category: 'Transforms', title: 'Quaternions & slerp', dim: '3d' },
+  { id: 'camera-projection', category: 'Transforms', title: 'Camera & projection', dim: '3d' },
+  { id: 'lerp-easing', category: 'Interpolation', title: 'Lerp & easing', dim: '2d' },
+  { id: 'splines', category: 'Interpolation', title: 'Bezier & Catmull-Rom', dim: '2d' },
+  { id: 'springs', category: 'Interpolation', title: 'Springs & damping', dim: '2d' },
+  { id: 'trig-circular', category: 'Motion & physics', title: 'Circular motion (trig)', dim: '2d' },
+  { id: 'integration', category: 'Motion & physics', title: 'Euler vs Verlet', dim: '2d' },
+  { id: 'ballistics', category: 'Motion & physics', title: 'Ballistics & intercept', dim: '2d' },
+  { id: 'circle-collision', category: 'Motion & physics', title: 'Collision impulses', dim: '2d' },
+  { id: 'steering', category: 'AI & animation', title: 'Steering & flocking', dim: '2d' },
+  { id: 'ik', category: 'AI & animation', title: 'Inverse kinematics', dim: '2d' },
+  { id: 'aabb-sat', category: 'Collision & queries', title: 'AABB & SAT collision', dim: '2d' },
+  { id: 'ray-intersect', category: 'Collision & queries', title: 'Ray intersections', dim: '3d' },
+  { id: 'barycentric', category: 'Collision & queries', title: 'Barycentric coordinates', dim: '2d' },
+  { id: 'grid-raycast', category: 'Collision & queries', title: 'Grid raycast (DDA)', dim: '2d' },
+  { id: 'frustum-culling', category: 'Collision & queries', title: 'Frustum culling', dim: '3d' },
+  { id: 'normal-mapping', category: 'Rendering', title: 'Normal mapping', dim: '2d' },
+  { id: 'sdf-raymarch', category: 'Rendering', title: 'SDFs & raymarching', dim: '2d' },
+  { id: 'hex-grid', category: 'Grids & procedural', title: 'Hex grids', dim: '2d' },
+  { id: 'random-sampling', category: 'Grids & procedural', title: 'Random sampling', dim: '2d' },
+  { id: 'noise-terrain', category: 'Grids & procedural', title: 'Noise terrain', dim: '3d' },
 ];

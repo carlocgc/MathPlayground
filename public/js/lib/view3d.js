@@ -19,7 +19,7 @@ export class View3D {
     this.camera.position.set(6, 5, 9);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
-    this.scene.add(new THREE.GridHelper(20, 20, 0x3a4155, 0x1c2029));
+    this.grid = this.add(new THREE.GridHelper(20, 20, 0x3a4155, 0x1c2029));
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.2));
     this.labelLayer = document.createElement('div');
     host.append(this.labelLayer);

@@ -14,7 +14,6 @@ body { margin: 0; display: grid; grid-template-columns: 230px 1fr; height: 100vh
 #nav a:hover { background: var(--line); }
 #nav a.active { background: var(--accent); color: #0b1420; }
 #nav a small { opacity: .6; }
-#nav .soon { color: var(--muted); font-size: 13px; padding: 3px 8px; }
 
 main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 header { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
@@ -44,12 +43,15 @@ header h2 { margin: 0; font-size: 20px; }
 #description pre { padding: 8px; overflow-x: auto; font-size: 12px; }
 
 #params { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
-#params h4 { margin: 4px 0 8px; font-size: 13px; color: var(--accent); }
+#params h4 { margin: 4px 0 8px; font-size: 13px; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+#defaults { background: var(--line); color: var(--text); border: 0; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+#defaults:hover { background: #3a4155; }
 .param { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 6px; margin: 6px 0; font-size: 13px; }
 .param .inputs { display: flex; gap: 4px; align-items: center; }
 .param input[type=number] { width: 64px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px; }
 .param input[type=range] { flex: 1; min-width: 0; }
 .param input[data-axis] { flex: 1 1 0; min-width: 0; }
+.param select { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 4px; }
 .param .axis { color: var(--muted); font-size: 11px; }
 
 @media (max-width: 900px) {

@@ -53,7 +53,12 @@ export function mountDemo(demo, View, el) {
   function onEdit() { if (!running) sim.reset(p); }
 
   function buildForm() {
-    el.params.innerHTML = '<h4>Parameters</h4>';
+    el.params.innerHTML = '<h4>Parameters <button type="button" id="defaults">Defaults</button></h4>';
+    el.params.querySelector('#defaults').onclick = () => {
+      for (const d of demo.params) { p[d.key] = typeof d.value === 'object' ? { ...d.value } : d.value; syncInputs(d.key); }
+      setRunning(false);
+      sim.reset(p);
+    };
     for (const d of demo.params) {
       const row = document.createElement('label');
       row.className = 'param';
@@ -63,6 +68,12 @@ export function mountDemo(demo, View, el) {
       if (d.type === 'bool') {
         const i = Object.assign(document.createElement('input'), { type: 'checkbox', checked: p[d.key] });
         i.onchange = () => { p[d.key] = i.checked; onEdit(); };
+        box.append(i); inputs[d.key].push(i);
+      } else if (d.type === 'select') {
+        const i = document.createElement('select');
+        i.innerHTML = d.options.map((o) => `<option>${o}</option>`).join('');
+        i.value = p[d.key];
+        i.onchange = () => { p[d.key] = i.value; onEdit(); };
         box.append(i); inputs[d.key].push(i);
       } else if (d.type === 'number') {
         const r = Object.assign(document.createElement('input'), { type: 'range', min: d.min, max: d.max, step: d.step ?? 'any', value: p[d.key] });

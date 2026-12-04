@@ -1,4 +1,4 @@
-import { demos, comingSoon } from './demos/index.js';
+import { demos } from './demos/index.js';
 import { mountDemo } from './demo-shell.js';
 
 const $ = (id) => document.getElementById(id);
@@ -11,7 +11,6 @@ for (const d of demos) {
   if (d.category !== cat) { cat = d.category; nav.insertAdjacentHTML('beforeend', `<h3>${cat}</h3>`); }
   nav.insertAdjacentHTML('beforeend', `<a href="#${d.id}" data-id="${d.id}">${d.title}<small>${d.dim.toUpperCase()}</small></a>`);
 }
-nav.insertAdjacentHTML('beforeend', `<h3>Coming soon</h3>` + comingSoon.map((s) => `<div class="soon">${s}</div>`).join(''));
 
 let dispose = null, token = 0;
 async function route() {

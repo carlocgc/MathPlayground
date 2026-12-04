@@ -60,7 +60,8 @@ small gameplay scenario, and shows the formula with the current values filled in
 
 Every demo has the same layout: a description with the formula, where games use it and common
 pitfalls; parameters that update the scene as you type; draggable points in 2D and an orbit
-camera in 3D; **Run / Pause / Reset**; and a readout of the maths for the current frame.
+camera in 3D; **Run / Pause / Reset**; a **Defaults** button that restores every parameter; and a
+readout of the maths for the current frame.
 
 <div align="center">
 <img src="docs/images/dot-lighting.png" width="900" alt="The diffuse lighting demo: a flat-shaded sphere lit by an orbiting light, with the Lambert formula and parameters on the right.">

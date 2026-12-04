@@ -95,6 +95,12 @@ Skipped on purpose: TypeScript/build tooling, saving param presets, URL-shareabl
 - `#stage canvas` CSS stretches every canvas in the stage: overlay canvases (camera-projection inset) need an explicit width/height style.
 - Verified: each demo instantiated, stepped 120 frames and drawn in the page (readouts change, no NaN, no errors); desktop screenshots via headless Edge. Ballistics default speed raised to 15 so the default shot is in range.
 
+## Status (mobile + GitHub link)
+- Below 900px the sidebar is a sticky top bar with a **Demos** button (`#menu`, `aria-expanded`) that opens the list. Picking a demo closes it and scrolls to the top. Parameters are shown before the description.
+- GitHub icon link next to the title at every width.
+- Verified at 375×812: the stage starts 103px down (it was 1,471px), no horizontal overflow, and the menu opens, navigates and closes. The desktop layout is unchanged.
+- Known limit: the canvas captures touch (needed for dragging), so the page can't be scrolled by swiping on the stage.
+
 ## Status (batch 3: 38 demos)
 - Seven more demos on `feature/demos-batch-3`:
   - Verlet ropes & cloth

@@ -12,6 +12,12 @@ for (const d of demos) {
   nav.insertAdjacentHTML('beforeend', `<a href="#${d.id}" data-id="${d.id}">${d.title}<small>${d.dim.toUpperCase()}</small></a>`);
 }
 
+// Narrow screens: the demo list folds behind a button (CSS hides #nav unless .open)
+const sidebar = $('sidebar'), menu = $('menu');
+const setMenu = (open) => { sidebar.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = () => setMenu(!sidebar.classList.contains('open'));
+nav.onclick = (e) => { if (e.target.closest('a') && sidebar.classList.contains('open')) { setMenu(false); scrollTo(0, 0); } };
+
 let dispose = null, token = 0;
 async function route() {
   const entry = demos.find((d) => d.id === location.hash.slice(1)) || demos[0];

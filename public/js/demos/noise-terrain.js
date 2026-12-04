@@ -3,9 +3,10 @@ import { makeNoise } from '../lib/noise.js';
 import { THREE } from '../lib/view3d.js';
 
 const N = 120, SIZE = 20; // grid resolution and world size
+const SEA = 0.02; // fBm value of sea level: lower ground is flattened into the sea floor
 const PX = 2.3, PZ = 1.7; // probe point (off the integer lattice, where Perlin is always 0)
 const BANDS = [ // height (−1..1 of fBm) → colour
-  [-1, [0.15, 0.3, 0.55]], [0.02, [0.85, 0.8, 0.55]], [0.08, [0.3, 0.6, 0.25]], [0.35, [0.45, 0.4, 0.35]], [0.55, [0.95, 0.95, 0.97]],
+  [-1, [0.15, 0.3, 0.55]], [SEA, [0.85, 0.8, 0.55]], [0.08, [0.3, 0.6, 0.25]], [0.35, [0.45, 0.4, 0.35]], [0.55, [0.95, 0.95, 0.97]],
 ];
 
 export default {
@@ -52,13 +53,13 @@ for each octave:
       const pos = geo.attributes.position, col = geo.attributes.color, oct = Math.round(p.octaves);
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), z = pos.getZ(i), n = s.noise.fbm((x + s.off) * p.scale, z * p.scale, oct, p.persistence, p.lacunarity);
-        pos.setY(i, Math.max(n, 0.02) * p.height); // below sea level is flattened under the water
+        pos.setY(i, Math.max(n, SEA) * p.height); // below sea level is flattened under the water
         const c = BANDS.findLast((b) => n >= b[0])[1];
         col.setXYZ(i, c[0], c[1], c[2]);
       }
       pos.needsUpdate = col.needsUpdate = true;
       geo.computeVertexNormals();
-      water.position.y = 0.02 * p.height;
+      water.position.y = SEA * p.height + 0.05; // above the floor, not on it: coplanar surfaces z-fight and flicker
     };
 
     return {
@@ -67,7 +68,7 @@ for each octave:
       draw(p) {
         build(p);
         const n = s.noise.fbm((PX + s.off) * p.scale, PZ * p.scale, Math.round(p.octaves), p.persistence, p.lacunarity);
-        probe.set({ x: PX, y: Math.max(n, 0.02) * p.height + 0.3, z: PZ }, `fbm = ${f(n, 3)}`);
+        probe.set({ x: PX, y: Math.max(n, SEA) * p.height + 0.3, z: PZ }, `fbm = ${f(n, 3)}`);
       },
       readout(p) {
         const oct = Math.round(p.octaves), x = (PX + s.off) * p.scale, z = PZ * p.scale;
@@ -80,7 +81,7 @@ for each octave:
         }
         return `probe: x = ${f(PX + s.off)}, z = ${f(PZ)}  (×scale = ${f(x, 3)}, ${f(z, 3)})
 ${rows.join('\n')}
-fbm = ${f(sum, 3)} / ${f(norm, 3)} (sum of amps) = <b>${f(sum / norm, 3)}</b>   height = ${f(Math.max(sum / norm, 0.02) * p.height)}`;
+fbm = ${f(sum, 3)} / ${f(norm, 3)} (sum of amps) = <b>${f(sum / norm, 3)}</b>   height = ${f(Math.max(sum / norm, SEA) * p.height)}`;
       },
     };
   },

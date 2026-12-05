@@ -30,6 +30,8 @@ small gameplay scenario, and shows the formula with the current values filled in
 | Concept | Demo | | What Run plays |
 |---|---|---|---|
 | Vectors | Length & normalize | 2D | Raw, normalised and clamped input race: why diagonals were 41% faster |
+| Angles & time | atan2 & shortest turn | 2D | A turret tracks a target across the ±180° seam; wrapped vs naive turning |
+| Angles & time | Frame-rate independence | 2D | Per-frame lerp vs exponential decay at two frame rates, with the decay curves |
 | Dot product | Vision cone | 2D | A guard sweeps its view while the player sneaks past |
 | Dot product | Projection on a rail | 2D | A dolly camera follows a wandering target along a track |
 | Dot product | Reflection / bounce | 2D | A ball bounces off walls; restitution 0 turns it into wall sliding |
@@ -43,6 +45,8 @@ small gameplay scenario, and shows the formula with the current values filled in
 | Transforms | Camera & projection | 3D | A virtual camera orbits; an inset shows its picture projected by hand, step by step |
 | Transforms | Matrices & inverse | 2D | A sprite spins under a 3×3 matrix; the inverse maps the pick point into local space to test hits |
 | Transforms | Look-at & swing-twist | 3D | A head tracks an orbiting target, its rotation split into swing and twist and clamped to joint limits |
+| Camera | Mouse picking (screen → world) | 3D | Hover to unproject the mouse into a ray; click to send a unit to the hit |
+| Camera | Camera follow & dead zone | 2D | A scripted run-and-jump under a dead-zone, look-ahead, smoothed camera |
 | Interpolation | Lerp & easing | 2D | Eight easing curves graphed and played from A to B |
 | Interpolation | Bezier & Catmull-Rom | 2D | An object follows the curve, with De Casteljau and arc-length speed |
 | Interpolation | Springs & damping | 2D | Lerp, damped spring and SmoothDamp chase a jumping target, with a distance chart |
@@ -55,13 +59,18 @@ small gameplay scenario, and shows the formula with the current values filled in
 | AI & animation | Steering & flocking | 2D | Seek, arrive, flee, wander and boids flocking around a target |
 | AI & animation | Inverse kinematics | 2D | Two-bone (law of cosines) and FABRIK arms reach for a wandering target |
 | AI & animation | A* pathfinding | 2D | The search replays node by node; compare heuristics, weights and Dijkstra |
+| AI & animation | Flow fields | 2D | One Dijkstra cost field steers a whole crowd to the goal |
 | Game feel | Jump arcs & coyote time | 2D | Gravity from jump height and time to apex; a late press saved by coyote time |
 | Game feel | Screen shake & trauma | 2D | Explosions add trauma; shake = trauma², sampled from noise, charted live |
+| Game feel | Stick dead zones | 2D | A drifting stick through axial, radial and scaled radial dead zones, with response curves |
 | Collision | AABB & SAT collision | 2D | Box B wanders through A, pushed out by the minimum translation vector |
 | Collision | Ray intersections | 3D | A laser sweeps a sphere, plane and triangle; nearest hit wins |
 | Collision | Barycentric coordinates | 2D | P wanders through a triangle shaded by interpolated vertex colours |
 | Collision | Grid raycast (DDA) | 2D | A fan of DDA rays sweeps a tile map, drawn as a first-person view |
 | Collision | Frustum culling | 3D | A camera pans over 81 objects; the six plane tests cull the rest |
+| Collision | Broadphase: spatial grid | 2D | Bouncing balls; pair tests with a uniform grid vs brute force |
+| Collision | Tunnelling & swept collision | 2D | A fast bullet skips a thin wall; the swept slab test catches it |
+| Collision | Collide and slide | 2D | A character projects its movement onto walls and stops cleanly in a corner |
 | Rendering | Normal mapping | 2D | A normal-mapped tile spins under a point light; toggle TBN to see the bug |
 | Rendering | SDFs & raymarching | 2D | SDF shapes merge while a ray sphere-traces to the surface |
 | Procedural | Hex grids | 2D | Cube coordinates, rounding, distance, lines and rings; a walker follows the line |
@@ -113,6 +122,7 @@ node --test tests/*.test.mjs                     # math library tests
 - `public/js/demo-shell.js` — parameter form, Run/Reset, frame loop, readout.
 - `public/js/demos/*.js` — one file per demo, registered in `demos/index.js`.
 - `public/vendor/` — Three.js r187 (MIT), copied from the npm package. Nothing loads from a CDN.
+- `public/og-image.png` — the 1200×630 link-preview image named in the Open Graph tags in `index.html`. Those tags use absolute GitHub Pages URLs, because link crawlers ignore relative ones. To regenerate it, take a screenshot of a demo at a window size of 1200×630 (for example, headless Chrome or Edge with `--window-size=1200,630 --screenshot`).
 
 ### Adding a demo
 

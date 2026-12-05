@@ -117,3 +117,19 @@ Skipped on purpose: TypeScript/build tooling, saving param presets, URL-shareabl
   - Loaded through the shell with Run toggled, and checked with headless Edge screenshots.
   - Rigid body: μ = 0.6 holds on a 25° ramp; μ = 0.45 and 0.3 slide.
   - Jump: landing, late press and zero-coyote cases.
+
+## Status (batch 4: 47 demos)
+- Nine more demos on `feature/demos-batch-4`, in two new categories (Angles & time, Camera) and three existing ones:
+  - atan2 & shortest turn, Frame-rate independence
+  - Mouse picking (3D), Camera follow & dead zone
+  - Stick dead zones (Game feel)
+  - Broadphase, Tunnelling & swept collision, Collide and slide (Collision)
+  - Flow fields (AI)
+- `vec.js` gained `wrapAngle` (shortest signed turn, floor-based because JS `%` keeps the sign), with a test.
+- Collide and slide counts iterations as slides allowed: after N slides it tests once more and refuses a still-blocked move, so 1 iteration still slides along a single wall.
+- The canvas is fitted to a demo's first readout (#8), so a demo whose idle readout is shorter than its live one must pad it to the same height; mouse picking does this. Otherwise the stage shrinks under a canvas sized for the short version and clips the scene.
+- Verified:
+  - Each demo was loaded and run in the page, with readouts changing and no NaN or console errors. Headless Edge screenshots were taken of the 2D demos.
+  - Swept collision: the default shot tunnels with the discrete test; the swept test hits at x = 1.45 (wall face − r).
+  - Mouse picking: hover and click work with the real mouse, and the unit walks toward the flag. The pane throttled animation to 3 fps, so the walk was checked from the demo state, not watched at full speed.
+

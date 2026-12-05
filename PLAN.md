@@ -94,3 +94,26 @@ Skipped on purpose: TypeScript/build tooling, saving param presets, URL-shareabl
 - New lib `camera.js` (look-at camera, projection to clip/NDC, frustum corners and planes), covered by `tests/camera.test.mjs`. `View2D.field(fn, step)` draws per-pixel colour fields (barycentric, SDF, normal mapping).
 - `#stage canvas` CSS stretches every canvas in the stage: overlay canvases (camera-projection inset) need an explicit width/height style.
 - Verified: each demo instantiated, stepped 120 frames and drawn in the page (readouts change, no NaN, no errors); desktop screenshots via headless Edge. Ballistics default speed raised to 15 so the default shot is in range.
+
+## Status (mobile + GitHub link)
+- Below 900px the sidebar is a sticky top bar with a **Demos** button (`#menu`, `aria-expanded`) that opens the list. Picking a demo closes it and scrolls to the top. Parameters are shown before the description.
+- GitHub icon link next to the title at every width.
+- Verified at 375×812: the stage starts 103px down (it was 1,471px), no horizontal overflow, and the menu opens, navigates and closes. The desktop layout is unchanged.
+- Known limit: the canvas captures touch (needed for dragging), so the page can't be scrolled by swiping on the stage.
+
+## Status (batch 3: 38 demos)
+- Seven more demos on `feature/demos-batch-3`:
+  - Verlet ropes & cloth
+  - Spin & friction (rigid body)
+  - Matrices & inverse
+  - Look-at & swing-twist (3D)
+  - A* pathfinding
+  - Jump arcs & coyote time, Screen shake & trauma (new "Game feel" category)
+- Rigid body uses sequential impulses: accumulated normal/friction impulses per contact across 8 passes, with friction clamped to μ × the accumulated normal impulse. Solving each corner once on its own let friction leak and the box crept down the ramp even with μ > tan θ.
+- Rigid-body contact arrows and readout show frame-averaged force (Σ impulse / dt), smoothed across frames. Showing the last substep flickered, because which corner touches flips between substeps. Slipping is judged on whole-box totals: per-corner frictions can cancel each other.
+- Verlet uses a fixed 1/60 s step with an accumulator, because the velocity it infers from the previous position assumes the same dt every frame.
+- Verified:
+  - Each demo was stepped 240 frames in the page: no NaN or errors, worst case 2.4 ms/frame (cloth).
+  - Loaded through the shell with Run toggled, and checked with headless Edge screenshots.
+  - Rigid body: μ = 0.6 holds on a 25° ramp; μ = 0.45 and 0.3 slide.
+  - Jump: landing, late press and zero-coyote cases.

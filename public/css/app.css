@@ -8,6 +8,12 @@ body { margin: 0; display: grid; grid-template-columns: 230px 1fr; height: 100vh
 
 #sidebar { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow-y: auto; }
 #sidebar h1 { font-size: 18px; margin: 0; }
+.brand { display: flex; align-items: flex-start; gap: 8px; }
+.brand > div { flex: 1; min-width: 0; }
+#github { display: flex; padding: 2px; color: var(--muted); }
+#github:hover { color: var(--text); }
+#github svg { width: 20px; height: 20px; fill: currentColor; }
+#menu { display: none; background: var(--line); color: var(--text); border: 0; padding: 7px 12px; border-radius: 6px; font-size: 14px; cursor: pointer; }
 .tag { color: var(--muted); font-size: 12px; margin: 4px 0 16px; }
 #nav h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 6px; }
 #nav a { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; }
@@ -58,4 +64,21 @@ header h2 { margin: 0; font-size: 20px; }
   body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: auto; height: auto; }
   #workspace { grid-template-columns: 1fr; }
   #stage { min-height: 360px; }
+  /* Sticky top bar; the demo list opens from the Demos button instead of sitting above the demo */
+  #sidebar { position: sticky; top: 0; z-index: 10; max-height: 100vh; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand { align-items: center; }
+  .tag { display: none; }
+  #menu { display: block; }
+  #nav { display: none; padding-bottom: 8px; }
+  #sidebar.open #nav { display: block; }
+  #nav a { padding: 10px 8px; }
+  header { padding: 10px 12px; }
+  header h2 { font-size: 17px; }
+  #stage-col { padding: 8px; }
+  #toolbar { flex-wrap: wrap; }
+  #readout { font-size: 12px; }
+  /* Parameters before the long description, so they're near the canvas */
+  #side { display: flex; flex-direction: column; border-left: 0; border-top: 1px solid var(--line); padding: 8px 12px; }
+  #params { order: -1; margin-top: 0; border-top: 0; padding-top: 0; }
+  #description { margin-top: 12px; border-top: 1px solid var(--line); }
 }

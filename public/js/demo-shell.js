@@ -38,7 +38,11 @@ export function mountDemo(demo, View, el) {
     sim.draw(p);
     view.render?.();
     const r = sim.readout(p);
-    if (r !== lastReadout) { el.readout.innerHTML = r; lastReadout = r; }
+    if (r !== lastReadout) {
+      el.readout.innerHTML = r;
+      if (!lastReadout) { view.size = null; view.resize(); } // fit the canvas to the stage as it is with this demo's first readout
+      lastReadout = r;
+    }
     raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);

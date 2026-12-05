@@ -113,6 +113,7 @@ node --test tests/*.test.mjs                     # math library tests
 - `public/js/demo-shell.js` — parameter form, Run/Reset, frame loop, readout.
 - `public/js/demos/*.js` — one file per demo, registered in `demos/index.js`.
 - `public/vendor/` — Three.js r187 (MIT), copied from the npm package. Nothing loads from a CDN.
+- `public/og-image.png` — the 1200×630 link-preview image named in the Open Graph tags in `index.html`. Those tags use absolute GitHub Pages URLs, because link crawlers ignore relative ones. To regenerate it, take a screenshot of a demo at a window size of 1200×630 (for example, headless Chrome or Edge with `--window-size=1200,630 --screenshot`).
 
 ### Adding a demo
 

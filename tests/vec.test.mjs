@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { v2, v3, dot, cross, cross2, norm, len, rotate2 } from '../public/js/lib/vec.js';
+import { v2, v3, dot, cross, cross2, norm, len, rotate2, wrapAngle } from '../public/js/lib/vec.js';
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
 
@@ -30,4 +30,12 @@ test('norm', () => {
 test('rotate2', () => {
   const r = rotate2(v2(1, 0), Math.PI / 2);
   near(r.x, 0); near(r.y, 1);
+});
+
+test('wrapAngle gives the shortest turn in [-π, π)', () => {
+  near(wrapAngle(0), 0);
+  near(wrapAngle(3 * Math.PI / 2), -Math.PI / 2); // 270° left = 90° right
+  near(wrapAngle(-3 * Math.PI / 2), Math.PI / 2);
+  near(wrapAngle(2 * Math.PI + 0.1), 0.1);
+  near(wrapAngle(Math.PI), -Math.PI);
 });

@@ -36,6 +36,8 @@ export const rotate2 = (a, r) => v2(a.x * Math.cos(r) - a.y * Math.sin(r), a.x *
 export const deg = (r) => r * 180 / Math.PI;
 export const rad = (d) => d * Math.PI / 180;
 export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+// Angle into [-π, π): the shortest signed turn. JS % keeps the sign of the dividend, so use floor.
+export const wrapAngle = (r) => r - 2 * Math.PI * Math.floor((r + Math.PI) / (2 * Math.PI));
 
 // Number formatting for readouts.
 export const f = (x, d = 2) => (Math.abs(x) < 0.005 ? 0 : x).toFixed(d);
